@@ -30,7 +30,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,.15) 0%,rgba(12,12,13,.2) 45%,rgba(12,12,13,.92) 100%)}
 .hero-txt{position:relative;padding:0 6vw 14vh;max-width:900px}
 .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.02em;margin-bottom:10px}
-.handle{font-family:var(--sans);font-weight:500;font-size:clamp(15px,1.5vw,19px);letter-spacing:.04em;color:#d6d6d3;margin-bottom:22px}
+.handle{font-family:var(--sans);font-weight:500;font-size:clamp(24px,2.8vw,38px);letter-spacing:.01em;line-height:1.1;color:var(--ink);margin-bottom:22px}
 .lead{font-size:clamp(16px,1.6vw,19px);color:#cfcfcc;max-width:42ch;margin-bottom:28px;line-height:1.45}
 .hero-txt>*{opacity:0;transform:translateY(24px);animation:up 1s var(--ease) forwards}
 .hero-txt>*:nth-child(2){animation-delay:.12s}.hero-txt>*:nth-child(3){animation-delay:.24s}.hero-txt>*:nth-child(4){animation-delay:.36s}.hero-txt>*:nth-child(5){animation-delay:.48s}
@@ -121,7 +121,18 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 }
 @media (max-width:640px){
   section{padding:90px 16px}
-  .hero-txt{padding:0 20px 18vh}
+  .hero{flex-direction:column;justify-content:flex-end;min-height:640px}
+  .hero-img{height:64%;bottom:auto;object-position:62% 40%}
+  .hero-shade{background:linear-gradient(180deg,rgba(12,12,13,0) 0%,rgba(12,12,13,0) 42%,rgba(12,12,13,.85) 58%,#0c0c0d 66%)}
+  .hero-txt{padding:0 20px 104px}
+  .hero h1{font-size:clamp(44px,13vw,60px)}
+  .handle{font-size:24px;margin-bottom:16px}
+  .lead{margin-bottom:22px}
+  .series{display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 20px;padding:0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .about-txt p{font-size:18px}
   .series{gap:8px}
   .s-card{aspect-ratio:1}
   .grid{columns:2;column-gap:6px}.ph{margin-bottom:6px}
