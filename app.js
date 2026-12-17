@@ -141,10 +141,16 @@ lb.addEventListener("touchend", (e) => {
 const tabs = document.querySelectorAll(".tab");
 const secIo = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
-    if (e.isIntersecting) tabs.forEach((t) => t.classList.toggle("on", t.dataset.sec === e.target.id));
+    if (e.isIntersecting && !navLock) tabs.forEach((t) => t.classList.toggle("on", t.dataset.sec === e.target.id));
   });
 }, { rootMargin: "-45% 0px -45% 0px" });
 ["trabajos", "sobre-mi", "contacto"].forEach((id) => secIo.observe(document.getElementById(id)));
-$("#inicio") && new IntersectionObserver(([e]) => { if (e.isIntersecting) tabs.forEach((t) => t.classList.remove("on")); }, { threshold: 0.6 }).observe($("#inicio"));
+/* Al tocar una pestaña: muestra su nombre al instante y baja a la sección */
+let navLock = false;
+tabs.forEach((t) => t.addEventListener("click", () => {
+  tabs.forEach((x) => x.classList.toggle("on", x === t));
+  navLock = true; clearTimeout(t._lk); t._lk = setTimeout(() => (navLock = false), 1200);
+}));
+$("#inicio") && new IntersectionObserver(([e]) => { if (e.isIntersecting && !navLock) tabs.forEach((t) => t.classList.remove("on")); }, { threshold: 0.6 }).observe($("#inicio"));
 
 setFilter("all");

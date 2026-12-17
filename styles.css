@@ -94,6 +94,10 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 .tab.on{background:rgba(255,255,255,.1)}
 .tab.on .lbl{max-width:120px;opacity:1;margin-right:3px}
 .tab.on b{font-size:10px;transform:translateY(-6px)}
+@media (hover:hover){
+  .tab:hover .lbl,.tab:focus-visible .lbl{max-width:120px;opacity:1;margin-right:3px}
+  .tab:hover b,.tab:focus-visible b{font-size:10px;transform:translateY(-6px)}
+}
 .dock-wa{height:30px;display:flex;align-items:center;padding:0 12px;border-radius:5px;background:var(--ink);color:#0c0c0d;font-size:13px;font-weight:500}
 
 /* Lightbox */
