@@ -44,8 +44,9 @@ styles.css     estilos (tema oscuro, responsive: ≤1024 tablet, ≤640 celular)
 app.js         CONFIG (WhatsApp, mensaje, Instagram), lista de series y fotos, RESUMEN, grilla, filtros, visor
 vercel.json    caché de /img por 1 año (immutable)
 img/
-  portada/hero.jpg        foto de portada (Matias con la cámara)
-  portada/sobre-mi.jpg    foto de "Sobre mí" (Matias mirando la cámara)
+  portada/hero-2.jpg      foto de portada (Matias con la cámara)
+  portada/sobre-mi-2.jpg  foto de "Sobre mí" (Matias revisando la cámara)
+  portada/contacto.jpg    fondo tenue de la sección Contacto
   <serie>/full/NN.jpg     fotos grandes (lado mayor 2000 px) para el visor
   <serie>/thumb/NN.jpg    miniaturas (lado mayor 800 px) para la grilla
 ```
@@ -58,10 +59,10 @@ Series actuales (`id` → carpeta original):
 
 ## 5. Diseño (respetar)
 
-- Fondo `#0c0c0d`, texto `#ededeb`, gris `#8a8a88`. Tipografías de Google Fonts: **Newsreader** (serif) y **Geist** (sans).
-- **Hero:** "Matias Carvallo" en Newsreader 300, sin cursiva. Debajo, **enfo_cando** como subtítulo de marca, en Newsreader cursiva, grande, color `#e4d9c6`. Después el texto "Fotografía y video de eventos…" y los botones **Contactame** y **Ver trabajos**. Sin indicador de "Deslizá".
+- Fondo `#0c0c0d`, texto `#ededeb`, gris `#8a8a88`. Color de marca: **granate `#7b202c`** (el de Lanús; hover `#93283a`) en botones principales, filtro activo y WhatsApp del dock. Tipografías de Google Fonts: **Newsreader** (serif) y **Geist** (sans).
+- **Hero:** "Matias Carvallo" en Newsreader 300, sin cursiva. Debajo, **@enfo_cando** (con arroba, para que se lea como usuario) en Newsreader cursiva, grande, en blanco (nada de crema). Su nombre va con tilde: **Matías**. Después el texto "Fotografía y video de eventos…" y los botones **Contactame** y **Ver trabajos**. Sin indicador de "Deslizá".
 - **Celular:** la foto de portada ocupa la parte de arriba (60svh) y el texto va debajo, sin tapar la cara. Sin tarjetas de series: solo filtros en una fila que se desliza de costado.
-- **Trabajos:** filtro **Resumen** (20 fotos curadas, definidas en `RESUMEN` en `app.js`) y un filtro por serie con todas sus fotos. La idea es que no haya scroll infinito.
+- **Trabajos:** título "Algunos de mis *trabajos*". Filtro **Resumen** (20 fotos curadas, definidas en `RESUMEN` en `app.js`) y un filtro por serie con todas sus fotos. La idea es que no haya scroll infinito.
 - **Barra inferior (dock):** `MC.` | 1 2 3 | WhatsApp. Al pasar el mouse (o tocar en el celular) por un número aparece el nombre de la sección (Trabajos, Sobre mí, Contacto) y baja hasta ella.
 - **Sobre mí:** enfocado en eventos en general, no solo deportes.
 
@@ -89,5 +90,5 @@ Todavía no hay videos. Lo recomendable es subirlos a YouTube o Vimeo e incrusta
 - Agregar testimonios o logos de clientes (3Bound, JAG, Academia Vlack).
 - Agregar una línea de contexto por serie (cliente, qué se entregó).
 - Agregar un favicon (hoy da 404).
-- La foto de portada es de 1123 px (sacada de WhatsApp). Si Matias tiene el original de la cámara, reemplazarla con nombre nuevo.
+- La foto de portada es de 1123 px (versión de Drive, menos comprimida). Si Matias tiene el original de la cámara, reemplazarla con nombre nuevo.
 - Hay 9 fotos sueltas de fútbol (`futbol 1–9.jpg` en `D:\Matias\Portfolio\`) que no están en la web. Se pueden sumar como serie "Fútbol".
