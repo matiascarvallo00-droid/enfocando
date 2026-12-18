@@ -44,8 +44,9 @@ styles.css     estilos (tema oscuro, responsive: ≤1024 tablet, ≤640 celular)
 app.js         CONFIG (WhatsApp, mensaje, Instagram), lista de series y fotos, RESUMEN, grilla, filtros, visor
 vercel.json    caché de /img por 1 año (immutable)
 img/
-  portada/hero.jpg        foto de portada (Matias con la cámara)
-  portada/sobre-mi.jpg    foto de "Sobre mí" (Matias mirando la cámara)
+  portada/hero-2.jpg      foto de portada (Matias con la cámara)
+  portada/sobre-mi-2.jpg  foto de "Sobre mí" (Matias revisando la cámara)
+  portada/contacto.jpg    fondo tenue de la sección Contacto
   <serie>/full/NN.jpg     fotos grandes (lado mayor 2000 px) para el visor
   <serie>/thumb/NN.jpg    miniaturas (lado mayor 800 px) para la grilla
 ```
@@ -89,5 +90,5 @@ Todavía no hay videos. Lo recomendable es subirlos a YouTube o Vimeo e incrusta
 - Agregar testimonios o logos de clientes (3Bound, JAG, Academia Vlack).
 - Agregar una línea de contexto por serie (cliente, qué se entregó).
 - Agregar un favicon (hoy da 404).
-- La foto de portada es de 1123 px (sacada de WhatsApp). Si Matias tiene el original de la cámara, reemplazarla con nombre nuevo.
+- La foto de portada es de 1123 px (versión de Drive, menos comprimida). Si Matias tiene el original de la cámara, reemplazarla con nombre nuevo.
 - Hay 9 fotos sueltas de fútbol (`futbol 1–9.jpg` en `D:\Matias\Portfolio\`) que no están en la web. Se pueden sumar como serie "Fútbol".
