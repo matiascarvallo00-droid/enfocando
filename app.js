@@ -1,7 +1,7 @@
 /* ===== CONFIGURACIÓN: editá estos datos ===== */
 const CONFIG = {
   whatsapp: "5491138150932", // ← tu número: código de país + área + número, sin "+", espacios ni el 15
-  whatsappMsg: "Hola Matías! Vi tu portfolio y quiero consultarte por una cobertura.",
+  whatsappMsg: "¡Hola, Matías! Vi tu web y quiero consultarte por un evento.\nTipo de evento: \nFecha: \nLugar: ",
   instagram: "enfo_cando",
 };
 
