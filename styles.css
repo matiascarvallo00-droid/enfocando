@@ -36,6 +36,15 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .hero-txt>*{opacity:0;transform:translateY(24px);animation:up 1s var(--ease) forwards}
 .hero-txt>*:nth-child(2){animation-delay:.12s}.hero-txt>*:nth-child(3){animation-delay:.24s}.hero-txt>*:nth-child(4){animation-delay:.36s}.hero-txt>*:nth-child(5){animation-delay:.48s}
 @keyframes up{to{opacity:1;transform:none}}
+/* Logotipo @enfo_cando en la portada (Geist SemiBold, guion bajo granate) */
+.logo{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.035em;font-size:clamp(30px,3.4vw,46px)}
+.logo span{display:inline-block;white-space:pre;transition:color .25s,transform .35s cubic-bezier(.34,1.8,.5,1)}
+.logo .u{color:var(--granate)}
+/* Barrido: al deslizar, una luz granate recorre las letras y cada una salta un poquito al pasar */
+.logo-c span.hot{color:var(--granate-hi);transform:translateY(-.2em)}
+.logo-c span.warm{transform:translateY(-.08em);color:color-mix(in srgb,var(--granate-hi) 55%,var(--ink))}
+.logo-c span.u.hot,.logo-c span.u.warm{color:var(--granate-hi)}
+@media (hover:hover){.logo-c span:hover{color:var(--granate-hi);transform:translateY(-.2em)}}
 
 /* Trabajos */
 section{padding:120px 6vw}
@@ -71,6 +80,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 .about-img{border-radius:8px;overflow:hidden;aspect-ratio:4/5;max-height:80vh}
 .about-img img{width:100%;height:100%;object-fit:cover}
 .about-txt p{font-family:var(--serif);font-size:20px;line-height:1.45;color:#cfcfcc;max-width:46ch;margin:24px 0 34px;font-weight:300}
+.about-txt h2 ~ p:not(:last-of-type){margin-bottom:14px}
 .about-txt .kicker{font-family:var(--sans);font-size:12px;margin:0 0 18px;color:var(--mute)}
 .services{list-style:none;border-top:1px solid var(--line)}
 .services li{padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:19px;display:flex;gap:16px;align-items:baseline}
@@ -131,6 +141,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
   .hero-txt{margin-top:-70px;padding:0 20px 8px}
   .hero h1{font-size:clamp(44px,13vw,60px)}
   .handle{font-size:34px;margin-bottom:16px}
+  .logo{font-size:32px}
   #trabajos{padding-top:64px}
   .lead{margin-bottom:22px}
   .series{display:none}
@@ -151,4 +162,5 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero-txt>*,.dock,.ph{opacity:1;transform:none}
+  .logo span{transform:none!important}
 }

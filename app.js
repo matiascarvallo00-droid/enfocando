@@ -1,7 +1,7 @@
 /* ===== CONFIGURACIÓN: editá estos datos ===== */
 const CONFIG = {
   whatsapp: "5491138150932", // ← tu número: código de país + área + número, sin "+", espacios ni el 15
-  whatsappMsg: "Hola Matías! Vi tu portfolio y quiero consultarte por una cobertura.",
+  whatsappMsg: "¡Hola, Matías! Vi tu web y quiero consultarte por un evento.\nTipo de evento: \nFecha: \nLugar: ",
   instagram: "enfo_cando",
 };
 
@@ -154,6 +154,31 @@ tabs.forEach((t) => t.addEventListener("click", () => {
 $("#inicio") && new IntersectionObserver(([e]) => { if (e.isIntersecting && !navLock) tabs.forEach((t) => t.classList.remove("on")); }, { threshold: 0.6 }).observe($("#inicio"));
 
 setFilter("all");
+
+/* Logotipo animado: al deslizar, una luz granate recorre las letras y cada una salta un poquito */
+(() => {
+  const el = $("#logo"); if (!el) return;
+  const chars = [..."@enfo_cando"];
+  el.innerHTML = chars.map((c, i) => `<span aria-hidden="true" style="--i:${i}"${c === "_" ? ' class="u"' : ""}>${c}</span>`).join("");
+  el.classList.add("logo-c");
+  const spans = [...el.children];
+  {
+    let tick = false;
+    const paint = () => {
+      tick = false;
+      const range = Math.max(240, innerHeight * 0.45);
+      const p = Math.min(1, Math.max(0, scrollY / range));
+      const pos = p * (spans.length + 1) - 1; // la luz entra por la izquierda y sale por la derecha
+      spans.forEach((s, i) => {
+        const d = Math.abs(i - pos);
+        s.classList.toggle("hot", p > 0 && p < 1 && d < 0.8);
+        s.classList.toggle("warm", p > 0 && p < 1 && d >= 0.8 && d < 1.8);
+      });
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+})();
 
 /* Desenfoque al bajar: lo que va quedando arriba se desenfoca de a poco */
 const BLUR_SEL = ".hero-img, .hero-txt, .sec-head, .series .s-card, .grid .ph, .about-img, .about-txt, .contact > :not(.contact-bg), .foot";
