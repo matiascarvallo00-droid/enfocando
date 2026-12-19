@@ -135,6 +135,9 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 }
 @media (max-width:640px){
   section{padding:90px 16px}
+  .about{padding-bottom:24px}
+  .contact{padding-top:48px;border-top:0}
+  .contact::before{background:linear-gradient(180deg,#0c0c0d 0%,rgba(12,12,13,.5) 12%,rgba(12,12,13,.55) 70%,#0c0c0d 100%)}
   .hero{display:block;height:auto;min-height:0}
   .hero-img{position:relative;height:60svh;min-height:380px;object-position:62% 40%}
   .hero-shade{bottom:auto;height:60svh;min-height:380px;background:linear-gradient(180deg,rgba(12,12,13,0) 55%,#0c0c0d 100%)}
