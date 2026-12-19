@@ -38,13 +38,22 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 @keyframes up{to{opacity:1;transform:none}}
 /* Logotipo @enfo_cando en la portada (Geist SemiBold, guion bajo granate) */
 .logo{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.035em;font-size:clamp(30px,3.4vw,46px)}
-.logo span{display:inline-block;white-space:pre;transition:color .25s,transform .35s cubic-bezier(.34,1.8,.5,1)}
+.logo span{display:inline-block;white-space:pre;transition:color .25s,filter .5s var(--ease),opacity .5s}
 .logo .u{color:var(--granate)}
-/* Barrido: al deslizar, una luz granate recorre las letras y cada una salta un poquito al pasar */
-.logo-c span.hot{color:var(--granate-hi);transform:translateY(-.2em)}
-.logo-c span.warm{transform:translateY(-.08em);color:color-mix(in srgb,var(--granate-hi) 55%,var(--ink))}
-.logo-c span.u.hot,.logo-c span.u.warm{color:var(--granate-hi)}
-@media (hover:hover){.logo-c span:hover{color:var(--granate-hi);transform:translateY(-.2em)}}
+/* A · Rec: se escribe al cargar y el guion bajo titila como luz de grabación */
+.logo-a span{opacity:0;animation:typeIn .01s forwards;animation-delay:calc(.5s + var(--i)*70ms)}
+.logo-a .u{animation:typeIn .01s forwards,rec 1.1s steps(1) infinite;animation-delay:calc(.5s + var(--i)*70ms),calc(1.4s + var(--i)*70ms)}
+@keyframes typeIn{to{opacity:1}}
+@keyframes rec{50%{opacity:0}}
+/* B · Enfoque: las letras entran desenfocadas y se enfocan; al pasar el mouse o tocar, vuelve a enfocar */
+.logo-b span{filter:blur(10px);opacity:.3;animation:focusIn .9s var(--ease) forwards;animation-delay:calc(.4s + var(--i)*60ms)}
+.logo-b.refocus span{animation:refocus .9s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes focusIn{to{filter:blur(0);opacity:1}}
+@keyframes refocus{0%{filter:blur(0);opacity:1}35%{filter:blur(8px);opacity:.4}100%{filter:blur(0);opacity:1}}
+/* C · Barrido: al deslizar, una luz granate recorre las letras; al pasar el mouse, la letra se pinta */
+.logo-c span.hot{color:var(--granate-hi)}
+.logo-c span.warm{color:color-mix(in srgb,var(--granate-hi) 55%,var(--ink))}
+@media (hover:hover){.logo-c span:hover{color:var(--granate-hi)}}
 
 /* Trabajos */
 section{padding:120px 6vw}
@@ -166,5 +175,5 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero-txt>*,.dock,.ph{opacity:1;transform:none}
-  .logo span{transform:none!important}
+  .logo span{opacity:1!important;filter:none!important;transform:none!important}
 }
