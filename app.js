@@ -181,7 +181,7 @@ setFilter("all");
 })();
 
 /* Desenfoque al bajar: lo que va quedando arriba se desenfoca de a poco */
-const BLUR_SEL = ".hero-img, .hero-txt, .sec-head, .series .s-card, .grid .ph, .about-img, .about-txt, .contact > :not(.contact-bg), .foot";
+const BLUR_SEL = ".hero-img, .hero-txt, .sec-head, .series .s-card, .grid .ph, .about-img, .about-txt > :not(.services), .services li, .contact > :not(.contact-bg), .foot";
 const BLUR_MAX = 14; // px
 const blurOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 let blurTick = false;
