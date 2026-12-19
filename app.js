@@ -154,3 +154,28 @@ tabs.forEach((t) => t.addEventListener("click", () => {
 $("#inicio") && new IntersectionObserver(([e]) => { if (e.isIntersecting && !navLock) tabs.forEach((t) => t.classList.remove("on")); }, { threshold: 0.6 }).observe($("#inicio"));
 
 setFilter("all");
+
+/* Desenfoque al bajar: lo que va quedando arriba se desenfoca de a poco */
+const BLUR_SEL = ".hero-img, .hero-txt, .sec-head, .series .s-card, .grid .ph, .about-img, .about-txt, .contact > :not(.contact-bg), .foot";
+const BLUR_MAX = 14; // px
+const blurOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let blurTick = false;
+function applyBlur() {
+  blurTick = false;
+  const vh = innerHeight, line = 0;
+  document.querySelectorAll(BLUR_SEL).forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top > line) { if (el._bl) { el.style.filter = ""; el._bl = 0; } return; }
+    const span = Math.max(120, Math.min(r.height, vh * 0.6));
+    const p = Math.min(1, (line - r.top) / span);
+    const b = Math.round(Math.pow(p, 1.4) * BLUR_MAX * 10) / 10;
+    if (b !== el._bl) { el.style.filter = b ? `blur(${b}px)` : ""; el._bl = b; }
+  });
+}
+if (blurOk) {
+  const req = () => { if (!blurTick) { blurTick = true; requestAnimationFrame(applyBlur); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  req();
+}
+
