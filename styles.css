@@ -136,7 +136,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 @media (max-width:640px){
   section{padding:90px 16px}
   .about{padding-bottom:24px}
-  .contact{padding-top:48px;border-top:0}
+  .contact{padding-top:48px;padding-bottom:48px;border-top:0}
   .contact::before{background:linear-gradient(180deg,#0c0c0d 0%,rgba(12,12,13,.5) 12%,rgba(12,12,13,.55) 70%,#0c0c0d 100%)}
   .hero{display:block;height:auto;min-height:0}
   .hero-img{position:relative;height:60svh;min-height:380px;object-position:62% 40%}
@@ -160,7 +160,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
   .tab.on .lbl{max-width:90px}
   .mark{padding:6px 6px}
   .dock-wa{padding:0 10px}
-  .foot{flex-direction:column;gap:6px;padding-bottom:110px}
+  .foot{flex-direction:column;gap:6px;padding:20px 16px 84px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
