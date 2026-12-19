@@ -1,7 +1,8 @@
 /* Página del curso (/curso). Usa las variables y botones de styles.css */
 .tbd{border-bottom:1px dashed #c9a24a;background:rgba(201,162,74,.1)} /* dato a confirmar: se quita al publicar */
 
-.back{position:fixed;top:16px;left:16px;z-index:20;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;background:rgba(28,28,30,.66);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:500}
+.back{position:fixed;top:16px;left:16px;z-index:20;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(237,237,235,.94);color:#0c0c0d;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:14px;font-weight:500;transition:background .3s,transform .5s var(--ease)}
+.back:hover{background:#fff;transform:translateX(-2px)}
 
 .c-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center;min-height:92svh;padding:110px 6vw 60px}
 .c-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,104px);line-height:.98;letter-spacing:-.02em;margin-bottom:24px}
