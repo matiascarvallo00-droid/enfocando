@@ -164,16 +164,17 @@ setFilter("all");
   const spans = [...el.children];
   {
     let tick = false;
+    let last = -1;
     const paint = () => {
       tick = false;
       const range = Math.max(240, innerHeight * 0.45);
       const p = Math.min(1, Math.max(0, scrollY / range));
-      const pos = p * (spans.length + 1) - 1; // la luz entra por la izquierda y sale por la derecha
-      spans.forEach((s, i) => {
-        const d = Math.abs(i - pos);
-        s.classList.toggle("hot", p > 0 && p < 1 && d < 0.8);
-        s.classList.toggle("warm", p > 0 && p < 1 && d >= 0.8 && d < 1.8);
-      });
+      // una sola letra "encendida" a la vez; entra por la izquierda y sale por la derecha
+      const idx = p > 0 && p < 1 ? Math.min(spans.length - 1, Math.floor(p * spans.length)) : -1;
+      if (idx === last) return;
+      spans.forEach((s, i) => s.classList.toggle("hot", i === idx));
+      if (idx >= 0) { const s = spans[idx]; s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); }
+      last = idx;
     };
     addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
     paint();
