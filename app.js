@@ -155,22 +155,14 @@ $("#inicio") && new IntersectionObserver(([e]) => { if (e.isIntersecting && !nav
 
 setFilter("all");
 
-/* Logotipo animado. Probar estilos con ?logo=a (Rec), ?logo=b (Enfoque) o ?logo=c (Barrido) */
-const LOGO_STYLE = "c";
+/* Logotipo animado: al deslizar, una luz granate recorre las letras y cada una salta un poquito */
 (() => {
   const el = $("#logo"); if (!el) return;
-  const q = new URLSearchParams(location.search).get("logo");
-  const style = /^[abc]$/.test(q || "") ? q : LOGO_STYLE;
   const chars = [..."@enfo_cando"];
   el.innerHTML = chars.map((c, i) => `<span aria-hidden="true" style="--i:${i}"${c === "_" ? ' class="u"' : ""}>${c}</span>`).join("");
-  el.classList.add("logo-" + style);
+  el.classList.add("logo-c");
   const spans = [...el.children];
-  if (style === "b") {
-    const again = () => { el.classList.remove("refocus"); void el.offsetWidth; el.classList.add("refocus"); };
-    el.addEventListener("mouseenter", again);
-    el.addEventListener("click", again);
-  }
-  if (style === "c") {
+  {
     let tick = false;
     const paint = () => {
       tick = false;
@@ -178,7 +170,6 @@ const LOGO_STYLE = "c";
       const p = Math.min(1, Math.max(0, scrollY / range));
       const pos = p * (spans.length + 1) - 1; // la luz entra por la izquierda y sale por la derecha
       spans.forEach((s, i) => {
-        if (s.classList.contains("u")) return;
         const d = Math.abs(i - pos);
         s.classList.toggle("hot", p > 0 && p < 1 && d < 0.8);
         s.classList.toggle("warm", p > 0 && p < 1 && d >= 0.8 && d < 1.8);
