@@ -71,7 +71,6 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 .about-img{border-radius:8px;overflow:hidden;aspect-ratio:4/5;max-height:80vh}
 .about-img img{width:100%;height:100%;object-fit:cover}
 .about-txt p{font-family:var(--serif);font-size:20px;line-height:1.45;color:#cfcfcc;max-width:46ch;margin:24px 0 34px;font-weight:300}
-.about-txt h2 ~ p:not(:last-of-type){margin-bottom:14px}
 .about-txt .kicker{font-family:var(--sans);font-size:12px;margin:0 0 18px;color:var(--mute)}
 .services{list-style:none;border-top:1px solid var(--line)}
 .services li{padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:19px;display:flex;gap:16px;align-items:baseline}
