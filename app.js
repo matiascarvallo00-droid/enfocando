@@ -144,7 +144,7 @@ const secIo = new IntersectionObserver((entries) => {
     if (e.isIntersecting && !navLock) tabs.forEach((t) => t.classList.toggle("on", t.dataset.sec === e.target.id));
   });
 }, { rootMargin: "-45% 0px -45% 0px" });
-["trabajos", "sobre-mi", "contacto"].forEach((id) => secIo.observe(document.getElementById(id)));
+["trabajos", "sobre-mi", "curso", "contacto"].forEach((id) => secIo.observe(document.getElementById(id)));
 /* Al tocar una pestaña: muestra su nombre al instante y baja a la sección */
 let navLock = false;
 tabs.forEach((t) => t.addEventListener("click", () => {
