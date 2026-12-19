@@ -38,13 +38,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 @keyframes up{to{opacity:1;transform:none}}
 /* Logotipo @enfo_cando en la portada (Geist SemiBold, guion bajo granate) */
 .logo{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.035em;font-size:clamp(30px,3.4vw,46px)}
-.logo span{display:inline-block;white-space:pre;transition:color .3s,transform .25s}
+.logo span{display:inline-block;white-space:pre;transition:color .25s,transform .35s cubic-bezier(.34,1.8,.5,1)}
 .logo .u{color:var(--granate)}
-/* Barrido: al deslizar, una luz granate pasa de a una letra y cada una da un saltito (solo se mueve, no cambia de tamaño) */
-.logo-c span.hot{color:var(--granate-hi)}
-.logo-c span.hop{animation:hop .45s cubic-bezier(.3,.7,.4,1)}
-@keyframes hop{40%{transform:translateY(-.14em)}100%{transform:none}}
-@media (hover:hover){.logo-c span:hover{color:var(--granate-hi);transform:translateY(-.1em)}}
+/* Barrido: al deslizar, una luz granate recorre las letras y cada una salta un poquito al pasar */
+.logo-c span.hot{color:var(--granate-hi);transform:translateY(-.2em)}
+.logo-c span.warm{transform:translateY(-.08em);color:color-mix(in srgb,var(--granate-hi) 55%,var(--ink))}
+.logo-c span.u.hot,.logo-c span.u.warm{color:var(--granate-hi)}
+@media (hover:hover){.logo-c span:hover{color:var(--granate-hi);transform:translateY(-.2em)}}
 
 /* Trabajos */
 section{padding:120px 6vw}
@@ -162,5 +162,5 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,64px);line-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero-txt>*,.dock,.ph{opacity:1;transform:none}
-  .logo span{transform:none!important;animation:none!important}
+  .logo span{transform:none!important}
 }
